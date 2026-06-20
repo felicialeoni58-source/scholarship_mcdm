@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculation Result</title>
+</head>
+<body>
+    <h1>Calculation Result</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Ranking</th>
+                <th>Alternatif</th>
+                <th>Prodi</th>
+                <th>Leaving Flow</th>
+                <th>Entering Flow</th>
+                <th>Net Flow</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for data in hasil %}
+            <tr>
+                <td>{{ data['Ranking'] }}</td>
+                <td>{{ data['ALTERNATIF'] }}</td>
+                <td>{{ data['PRODI'] }}</td>
+                <td>{{ data['Leaving Flow'] }}</td>
+                <td>{{ data['Entering Flow'] }}</td>
+                <td>{{ data['Net Flow'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

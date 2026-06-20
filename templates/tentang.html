@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto&display=swap">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .navbar {
+            background-color: #EEEEEE;
+            display: flex;
+            padding: 10px 20px;
+            color: #373A40;
+            align-items: center;
+            justify-content: flex-end;
+            font-family: 'Roboto', sans-serif;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .profile {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar p {
+            margin-left: auto;
+            margin-right: 20px;
+        }
+
+        .navbar svg {
+            margin-right: 10px;
+            width: 8%;
+        }
+
+        .navbar .profile .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            min-width: 150px;
+        }
+
+        .navbar .profile .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .navbar .profile:hover .dropdown-content {
+            display: block;
+        }
+        .sidebar {
+            width: 200px;
+            background-color: #686D76;
+            padding: 20px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .sidebar svg {
+            width: 30%;
+            display: flex;
+        }
+
+        .sidebar h1 {
+            color: white;
+        }
+        
+        .content {
+            margin-left: 250px;
+            margin-top: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .svgh2 {
+            display: flex;
+            align-items: center;
+        }
+        .svgh2 svg {
+            width: 10%;
+            margin-bottom: 10px;
+            margin-right: 20px;
+        }
+        
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 8px;
+            text-decoration: none;
+        }
+        
+        .sidebar a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+        
+        .sidebar a.active {
+            background-color: #DC5F00;
+            border-radius: 5px;
+            color: white;
+        }
+
+        .info-box {
+            width: 80%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-left: 270px;
+        }
+
+        .info-header {
+            background-color: #f8f9fc;
+            color: #a7a8b0;
+            padding: 10px;
+            font-size: 18px;
+        }
+
+        .info-header svg {
+            width: 1.3%;
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+ 
+        .info-body {
+            padding: 15px;
+            color: #444e57;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class = "profile">
+            <p>Admin</p>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M96 128a128 128 0 1 0 256 0A128 128 0 1 0 96 128zm94.5 200.2l18.6 31L175.8 483.1l-36-146.9c-2-8.1-9.8-13.4-17.9-11.3C51.9 342.4 0 405.8 0 481.3c0 17 13.8 30.7 30.7 30.7H162.5c0 0 0 0 .1 0H168 280h5.5c0 0 0 0 .1 0H417.3c17 0 30.7-13.8 30.7-30.7c0-75.5-51.9-138.9-121.9-156.4c-8.1-2-15.9 3.3-17.9 11.3l-36 146.9L238.9 359.2l18.6-31c6.4-10.7-1.3-24.2-13.7-24.2H224 204.3c-12.4 0-20.1 13.6-13.7 24.2z"/></svg>
+            <div class="dropdown-content">
+                <a href="/logout">Logout</a>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M448 80v48c0 44.2-100.3 80-224 80S0 172.2 0 128V80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6V288c0 44.2-100.3 80-224 80S0 332.2 0 288V186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6V432c0 44.2-100.3 80-224 80S0 476.2 0 432V346.1z"/></svg>
+        <h1>SPK Promethee</h1>
+        <a onclick="window.location.href='/home'" >Dashboard</a>
+        <a onclick="window.location.href='/upload'">Read Data</a>
+        <a onclick="window.location.href='/hitung'">Hitung Promethee</a>
+        <a onclick="window.location.href='/tentang'" class="active">Tentang Website</a>
+    </div>
+    <div class="content">
+        <div class="svgh2">
+        </div>
+    </div>
+    <div class="info-box">
+        <div class="info-header">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>
+            <strong>Information</strong>
+        </div>
+        <div class="info-body">
+            <p style="text-align: justify;">Website ini memudahkan penilaian mahasiswa terhadap penerima beasiswa aktif prestasi di Universitas Kristen Petra. Penilaian menggunakan 3 kriteria yaitu IPS, jabatan dalam lembaga kemahasiswaan, serta pekerjaan orang tua menggunakan metode Promethee untuk menilai dari setiap kriteria sehingga menghasilkan ranking mahasiswa terbaik sebagai penerima beasiswa.</p>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.7/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/js/bootstrap.min.js"></script>
+</body>
+</html>

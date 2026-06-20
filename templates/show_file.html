@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uploaded File</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .message-box {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            font-weight: 450;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: left;
+            margin-top: 30px;
+        }
+        .filter-form {
+            margin-bottom: 50px;
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .filter-form label {
+            margin-right: 10px;
+            font-weight: bold;
+            color: #000000;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+        .filter-form input, .filter-form select, .filter-form button {
+            margin-right: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .filter-form input:focus, .filter-form select:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+        .filter-form button {
+            background-color: #e8b270;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+        .filter-form button:hover {
+            background-color: #0056b3;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto 20px auto;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #168ae2;
+            color: #fff;
+            cursor: pointer;
+        }
+        th.sorted {
+            background-color: #0056b3;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .button-container {
+            text-align: left;
+        }
+        .back-button {
+            padding: 10px 20px;
+            background-color: #dc3545;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .back-button:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="button-container">
+        <button class="back-button" onclick="window.location.href='/upload'">Kembali</button>
+    </div>
+    <div class="message-box">
+        Sebelum melakukan calcute, hasil pada tabel itu berdasarkan nilai default
+        <br>Jabatan = Ketua (4), Wakil (4), Sekretaris (3), Bendahara (3), Koor (2), Anggota (1)
+        <br>Pekerjaan = Pegawai Negeri (1), ABRI (2), Pegawai Swasta (3), Wirausaha (4), Tidak Bekerja (5), Pensiunan (6), Lain-lain (7) 
+        <br>IPS Terakhir = 0-3 (0), 3.01-3.25 (1), 3.26-3.5 (2), 3.51-3.75 (3), 3.76-4 (4)
+    </div>
+    
+    <form class="filter-form" id="filterForm">
+        
+        <label for="prodi">Prodi:</label>
+        <input type="text" id="prodi" name="prodi">
+
+        <label for="jabatan">Jabatan Organisasi:</label>
+        <input type="text" id="jabatan" name="jabatan">
+        
+        <label for="pekerjaan">Pekerjaan Orang Tua:</label>
+        <input type="text" id="pekerjaan" name="pekerjaan">
+        
+        <label for="ips">IPS Terakhir:</label>
+        <input type="text" id="ips" name="ips">
+        
+        <button type="button" onclick="filterTable()">Search</button>
+    </form>
+    
+    <h1>Uploaded File Contents</h1>
+    <table border="1" id="dataTable">
+        <thead>
+            <tr>
+                {% for key, value in data[0].items() %}
+                <th>{{ key }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                {% for key, value in row.items() %}
+                <td>{{ value }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <script>
+        // JavaScript untuk menambahkan fitur sorting pada tabel
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('th').forEach(header_cell => {
+                header_cell.addEventListener('click', () => {
+                    const table = header_cell.closest('table');
+                    const header_index = Array.prototype.indexOf.call(header_cell.parentElement.children, header_cell);
+                    const direction = header_cell.classList.toggle('sorted') && header_cell.classList.contains('sorted') ? 1 : -1;
+
+                    const rows = Array.from(table.querySelectorAll('tr:nth-child(n+2)'));
+                    rows.sort((rowA, rowB) => {
+                        const cellA = rowA.querySelectorAll('td')[header_index].textContent.trim();
+                        const cellB = rowB.querySelectorAll('td')[header_index].textContent.trim();
+                        return direction * cellA.localeCompare(cellB, undefined, {numeric: true});
+                    });
+                    table.querySelector('tbody').append(...rows);
+                });
+            });
+        });
+
+        function filterTable() {
+            const prodi = document.getElementById('prodi').value.toLowerCase();
+            const jabatan = document.getElementById('jabatan').value.toLowerCase();
+            const pekerjaan = document.getElementById('pekerjaan').value.toLowerCase();
+            const ips = document.getElementById('ips').value.toLowerCase();
+            const table = document.getElementById('dataTable');
+            const rows = table.getElementsByTagName('tr');
+            const header = table.querySelector('thead tr');
+
+            let prodiIndex, jabatanIndex, pekerjaanIndex, ipsIndex;
+            
+            // Find column indices based on header text
+            for (let i = 0; i < header.cells.length; i++) {
+                const headerText = header.cells[i].textContent.toLowerCase();
+                if(headerText.includes('prodi')){
+                    prodiIndex = i;
+                } else if (headerText.includes('jabatan')) {
+                    jabatanIndex = i;
+                } else if (headerText.includes('pekerjaan')) {
+                    pekerjaanIndex = i;
+                } else if (headerText.includes('ips')) {
+                    ipsIndex = i;
+                }
+            }
+
+            for (let i = 1; i < rows.length; i++) {
+                let cells = rows[i].getElementsByTagName('td');
+                let match = true;
+
+                if (prodi && prodiIndex !== undefined && !cells[prodiIndex].textContent.toLowerCase().includes(prodi)) {
+                    match = false;
+                }
+                if (jabatan && jabatanIndex !== undefined && !cells[jabatanIndex].textContent.toLowerCase().includes(jabatan)) {
+                    match = false;
+                }
+                if (pekerjaan && pekerjaanIndex !== undefined && !cells[pekerjaanIndex].textContent.toLowerCase().includes(pekerjaan)) {
+                    match = false;
+                }
+                if (ips && ipsIndex !== undefined && !cells[ipsIndex].textContent.toLowerCase().includes(ips)) {
+                    match = false;
+                }
+
+                rows[i].style.display = match ? '' : 'none';
+            }
+        }
+    </script>
+</body>
+</html>
